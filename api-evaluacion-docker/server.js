@@ -1,13 +1,16 @@
 const express = require('express');
 
 const app = express();
-const PORT = 3000;
+// Variables de entorno (puerto 3000 por defecto)
+const PORT = process.env.PORT || 3000;
+const ENTORNO = process.env.ENTORNO;
 
 // Ruta principal
 app.get('/', (req, res) => {
   res.json({
     nombre: 'Inventario Express',
-    descripcion: 'API de evaluación Docker'
+    descripcion: 'API de evaluación Docker',
+    entorno: ENTORNO
   });
 });
 
